@@ -1,193 +1,177 @@
-import React, { useState, useEffect } from 'react';
-import { Bear, Bee, WaveTransition } from './SVGIllustrations';
+import React from 'react';
+import { Calendar, ArrowRight, Sparkles } from 'lucide-react';
+import { Bee, Bear, Flower } from './SVGIllustrations';
 
-export default function Hero({ onEnrollClick }) {
-  // Active countdown timer for admission intake
-  const [timeLeft, setTimeLeft] = useState(23 * 3600 + 46 * 60 + 16);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 24 * 3600)); // Reset if hits 0
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const formatTime = (seconds) => {
-    const hrs = Math.floor(seconds / 3600);
-    const mins = Math.floor((seconds % 3600) / 60);
-    const secs = seconds % 60;
-    return {
-      hours: hrs.toString().padStart(2, '0'),
-      minutes: mins.toString().padStart(2, '0'),
-      seconds: secs.toString().padStart(2, '0')
-    };
-  };
-
-  const time = formatTime(timeLeft);
-
+export default function Hero({ onBookClick, onClassesClick }) {
   return (
-    <div style={{
+    <header style={{
+      background: 'linear-gradient(135deg, #FFFDFB 0%, #FFF7ED 50%, #E0F7FF 100%)',
       position: 'relative',
-      backgroundImage: "url('/assets/hero-bg.png')",
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      minHeight: '85vh',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'space-between',
       overflow: 'hidden',
-      fontFamily: "'Quicksand', sans-serif"
+      padding: '4rem 0 6rem 0',
+      borderBottom: '3px solid #FFF'
     }}>
-      {/* Semi-transparent dark overlay for background depth */}
+      {/* Cartoon Animal Illustrative Decors */}
+      <Bee className="top-[10%] left-[8%]" />
+      <Bear />
+      <Flower className="top-[12%] right-[42%]" color="var(--pink)" size={48} />
+      <Flower className="bottom-[10%] left-[45%]" color="var(--yellow)" size={40} />
+
+      {/* Soft background glow circles */}
       <div style={{
         position: 'absolute',
-        inset: 0,
-        background: 'linear-gradient(to bottom, rgba(46, 49, 146, 0.45), rgba(46, 49, 146, 0.15))',
-        zIndex: 1
+        top: '-10%',
+        right: '-10%',
+        width: '500px',
+        height: '500px',
+        borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(0, 173, 239, 0.05) 0%, transparent 70%)',
+        zIndex: 0
+      }} />
+      <div style={{
+        position: 'absolute',
+        bottom: '-20%',
+        left: '-10%',
+        width: '600px',
+        height: '600px',
+        borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(244, 63, 94, 0.04) 0%, transparent 70%)',
+        zIndex: 0
       }} />
 
-      {/* Floating Bee */}
-      <Bee className="absolute top-[10%] right-[12%]" />
+      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+        <div className="hero-grid animate-fade-in" style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '3rem', alignItems: 'center' }}>
+          
+          {/* Left Column: Heading and CTAs */}
+          <div style={{ textAlign: 'left' }}>
+            {/* Admissions Badge */}
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              background: '#FFF1F2',
+              color: 'var(--pink)',
+              padding: '6px 14px',
+              borderRadius: '20px',
+              fontSize: '13px',
+              fontWeight: '800',
+              textTransform: 'uppercase',
+              letterSpacing: '1px',
+              marginBottom: '20px',
+              border: '1.5px solid rgba(244, 63, 94, 0.15)'
+            }}>
+              <Sparkles size={14} />
+              <span>Admissions Open 2026-27</span>
+            </div>
 
-      {/* Hero Content Card */}
-      <div style={{
-        position: 'relative',
-        zIndex: 2,
-        maxWidth: '850px',
-        margin: 'auto auto',
-        padding: '50px 30px',
-        textAlign: 'center',
-        background: 'rgba(255, 255, 255, 0.12)',
-        backdropFilter: 'blur(16px)',
-        borderRadius: '30px',
-        border: '2px solid rgba(255, 255, 255, 0.35)',
-        boxShadow: '0 20px 40px rgba(0,0,0,0.18)',
-        color: '#FFF',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: '20px',
-        width: '90%'
-      }}>
-        {/* Sketch Title */}
-        <h1 style={{
-          fontFamily: "'Fredoka', sans-serif",
-          fontSize: 'clamp(44px, 7vw, 80px)',
-          fontWeight: '900',
-          margin: 0,
-          color: '#FFF',
-          textShadow: '3px 3px 0px rgba(46, 49, 146, 0.6)',
-          letterSpacing: '1px',
-          lineHeight: '1',
-          textTransform: 'uppercase'
-        }}>
-          R Play Kids
-        </h1>
-
-        {/* Subtitle */}
-        <p style={{
-          fontSize: 'clamp(16px, 2.5vw, 20px)',
-          lineHeight: '1.6',
-          maxWidth: '700px',
-          margin: 0,
-          fontWeight: '700',
-          color: '#F9FAF9',
-          textShadow: '1px 1px 4px rgba(0, 0, 0, 0.5)'
-        }}>
-          Where children learn, play, and grow! Join our state-of-the-art interactive classrooms designed to spark creativity, logic, and motor skills. Enroll for the special Summer intake before the deadline!
-        </p>
-
-        {/* Enrollment Deadline Countdown */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' }}>
-          <span style={{ fontSize: '13px', fontWeight: '800', letterSpacing: '2px', color: '#FFF200', textShadow: '1px 1px 2px rgba(0,0,0,0.4)', textTransform: 'uppercase' }}>
-            ⏳ Summer Registration Closes In:
-          </span>
-          <div style={{
-            display: 'flex',
-            gap: '20px',
-            justifyContent: 'center'
-          }}>
-            {[
-              { label: 'Hours', value: time.hours, color: '#ED1C24' },   // Red
-              { label: 'Minutes', value: time.minutes, color: '#00ADEF' }, // Cyan
-              { label: 'Seconds', value: time.seconds, color: '#FFF200' }  // Yellow
-            ].map((item, idx) => (
-              <div key={idx} style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center'
-              }}>
-                <div style={{
-                  background: '#FFF',
-                  color: '#2E3192',
-                  fontFamily: "'Fredoka', sans-serif",
-                  fontSize: 'clamp(30px, 4.5vw, 42px)',
+            <h1 className="hero-title" style={{
+              fontFamily: "'Fredoka', sans-serif",
+              fontSize: 'clamp(32px, 5vw, 56px)',
+              color: 'var(--primary)',
+              lineHeight: '1.1',
+              fontWeight: '800',
+              margin: '0 0 20px 0'
+            }}>
+              Every Day is an <br />
+              <span style={{ color: 'var(--secondary)' }}>Adventure</span> in Learning!
+            </h1>
+            
+            <p className="hero-subtitle" style={{
+              fontSize: 'clamp(15px, 2vw, 17.5px)',
+              color: 'var(--text-muted)',
+              lineHeight: '1.7',
+              fontWeight: '600',
+              marginBottom: '30px',
+              fontFamily: "'Quicksand', sans-serif"
+            }}>
+              Step into R Play School, where structured learning meets early child-centered play. We spark active curiosity, creative confidence, and social-emotional growth in every child.
+            </p>
+            
+            <div className="hero-cta" style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
+              <button 
+                onClick={onBookClick}
+                className="btn btn-primary"
+                style={{ 
+                  padding: '0.85rem 1.85rem', 
+                  borderRadius: '30px',
+                  fontSize: '15.5px',
                   fontWeight: '800',
-                  padding: '8px 16px',
-                  borderRadius: '16px',
-                  boxShadow: '0 8px 12px rgba(0, 0, 0, 0.15)',
-                  borderBottom: `6px solid ${item.color}`,
-                  minWidth: '65px',
-                  textAlign: 'center',
-                  lineHeight: '1.1'
-                }}>
-                  {item.value}
-                </div>
-                <span style={{
-                  fontSize: '11px',
+                  boxShadow: '0 8px 20px rgba(46, 49, 146, 0.25)'
+                }}
+              >
+                <Calendar size={18} />
+                Schedule a Visit 🏫
+              </button>
+              
+              <button 
+                onClick={onClassesClick}
+                className="btn btn-outline"
+                style={{ 
+                  padding: '0.85rem 1.85rem', 
+                  borderRadius: '30px', 
+                  fontSize: '15.5px',
                   fontWeight: '800',
-                  marginTop: '6px',
-                  textTransform: 'uppercase',
-                  letterSpacing: '1px',
-                  color: '#FFF',
-                  textShadow: '1px 1px 3px rgba(0,0,0,0.4)'
-                }}>
-                  {item.label}
-                </span>
-              </div>
-            ))}
+                  border: '2.5px solid var(--primary)'
+                }}
+              >
+                Explore Our Classes
+                <ArrowRight size={18} />
+              </button>
+            </div>
           </div>
+
+          {/* Right Column: Kindergarten Portrait Graphic with Concentric Background Circle Details */}
+          <div className="doctor-graphic-wrapper" style={{ position: 'relative', width: '100%', maxWidth: '460px', margin: '0 auto' }}>
+            {/* Concentric light blue circular background */}
+            <div className="doctor-circle-bg" style={{
+              background: 'radial-gradient(circle, rgba(0, 173, 239, 0.12) 0%, rgba(251, 176, 64, 0.04) 70%, transparent 100%)'
+            }}></div>
+            
+            {/* Concentric border ring */}
+            <div className="doctor-inner-circle" style={{ border: '2px dashed rgba(46, 49, 146, 0.18)' }}></div>
+            
+            {/* Dots grid design */}
+            <div className="doctor-dots-decorator" style={{ backgroundImage: 'radial-gradient(var(--pink) 2px, transparent 2px)', backgroundSize: '18px 18px', opacity: 0.6 }}></div>
+            
+            {/* Playful Floating card */}
+            <div style={{
+              position: 'absolute',
+              top: '15%',
+              right: '-10px',
+              background: '#FFF',
+              padding: '12px 18px',
+              borderRadius: '20px',
+              boxShadow: '0 10px 25px rgba(0,0,0,0.06)',
+              border: '2px solid #F3F4F6',
+              zIndex: 10,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              animation: 'beeHover 6s ease-in-out infinite'
+            }}>
+              <span style={{ fontSize: '24px' }}>🎨</span>
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
+                <span style={{ fontWeight: '800', fontSize: '13px', color: '#1F2937' }}>Creative Focus</span>
+                <span style={{ fontSize: '11px', color: '#6B7280', fontWeight: '700' }}>Art, Music & Clay</span>
+              </div>
+            </div>
+
+            {/* School Kid Image */}
+            <img 
+              src="/assets/kindergarten.png" 
+              alt="Happy Preschool Kid in Class" 
+              className="doctor-image" 
+              style={{
+                borderRadius: '40px',
+                border: '6px solid #FFF',
+                boxShadow: '0 15px 35px rgba(0, 0, 0, 0.06)',
+                transform: 'rotate(-2deg)'
+              }}
+            />
+          </div>
+
         </div>
-
-        {/* Action Button */}
-        <button 
-          onClick={() => onEnrollClick('contact')}
-          style={{
-            background: '#00ADEF',
-            color: '#FFF',
-            border: 'none',
-            padding: '16px 42px',
-            borderRadius: '35px',
-            fontFamily: "'Fredoka', sans-serif",
-            fontSize: '18px',
-            fontWeight: '800',
-            cursor: 'pointer',
-            boxShadow: '0 6px 20px rgba(0, 173, 239, 0.35)',
-            transition: 'all 0.3s ease',
-            textTransform: 'uppercase',
-            letterSpacing: '1px',
-            marginTop: '10px'
-          }}
-          onMouseEnter={(e) => {
-            e.target.style.background = '#2E3192';
-            e.target.style.transform = 'scale(1.05) translateY(-2px)';
-            e.target.style.boxShadow = '0 10px 25px rgba(46, 49, 146, 0.5)';
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.background = '#00ADEF';
-            e.target.style.transform = 'scale(1) translateY(0)';
-            e.target.style.boxShadow = '0 6px 20px rgba(0, 173, 239, 0.35)';
-          }}
-        >
-          Enroll Now
-        </button>
       </div>
-
-      {/* Bear peeking at the bottom-left */}
-      <Bear />
-
-      {/* Curved SVG Wave Transition at the bottom */}
-      <WaveTransition fill="#FFF" />
-    </div>
+    </header>
   );
 }
