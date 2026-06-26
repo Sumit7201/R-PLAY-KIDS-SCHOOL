@@ -45,6 +45,26 @@ const LoadingFallback = () => (
   </div>
 );
 
+// Inline lightweight loader for async homepage sections
+const SectionLoader = () => (
+  <div style={{
+    padding: '60px 0',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    background: 'transparent'
+  }}>
+    <div className="spinner" style={{
+      width: '32px',
+      height: '32px',
+      border: '3.5px solid var(--primary-light)',
+      borderTopColor: 'var(--primary)',
+      borderRadius: '50%',
+      animation: 'spin 0.8s linear infinite'
+    }} />
+  </div>
+);
+
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
   const [isAppointmentOpen, setIsAppointmentOpen] = useState(false);
@@ -91,40 +111,62 @@ function App() {
   };
 
   const renderContent = () => {
-    return (
-      <Suspense fallback={<LoadingFallback />}>
-        {(() => {
-          switch (currentPage) {
-            case 'about':
-              return <AboutPage />;
-            case 'teachers':
-              return <TeachersPage onBookClick={() => setIsAppointmentOpen(true)} />;
-            case 'classes':
-              return <ClassesPage onAddToCart={handleAddToCart} />;
-            case 'campuses':
-              return <DemosSection />;
-            case 'shop':
-              return <WooCommerceSection onAddToCart={handleAddToCart} />;
-            case 'contact':
-              return <ContactPage />;
-            case 'home':
-            default:
-              return (
-                <>
-                  <Hero 
-                    onBookClick={() => setIsAppointmentOpen(true)} 
-                    onClassesClick={() => setCurrentPage('classes')} 
-                  />
-                  <Features />
-                  <DemosSection />
-                  <Services onBookClick={() => setIsAppointmentOpen(true)} />
-                  <WooCommerceSection onAddToCart={handleAddToCart} />
-                </>
-              );
-          }
-        })()}
-      </Suspense>
-    );
+    switch (currentPage) {
+      case 'about':
+        return (
+          <Suspense fallback={<LoadingFallback />}>
+            <AboutPage />
+          </Suspense>
+        );
+      case 'teachers':
+        return (
+          <Suspense fallback={<LoadingFallback />}>
+            <TeachersPage onBookClick={() => setIsAppointmentOpen(true)} />
+          </Suspense>
+        );
+      case 'classes':
+        return (
+          <Suspense fallback={<LoadingFallback />}>
+            <ClassesPage onAddToCart={handleAddToCart} />
+          </Suspense>
+        );
+      case 'campuses':
+        return (
+          <Suspense fallback={<LoadingFallback />}>
+            <DemosSection />
+          </Suspense>
+        );
+      case 'shop':
+        return (
+          <Suspense fallback={<LoadingFallback />}>
+            <WooCommerceSection onAddToCart={handleAddToCart} />
+          </Suspense>
+        );
+      case 'contact':
+        return (
+          <Suspense fallback={<LoadingFallback />}>
+            <ContactPage />
+          </Suspense>
+        );
+      case 'home':
+      default:
+        return (
+          <>
+            <Hero 
+              onBookClick={() => setIsAppointmentOpen(true)} 
+              onClassesClick={() => setCurrentPage('classes')} 
+            />
+            <Features />
+            <Suspense fallback={<SectionLoader />}>
+              <DemosSection />
+            </Suspense>
+            <Services onBookClick={() => setIsAppointmentOpen(true)} />
+            <Suspense fallback={<SectionLoader />}>
+              <WooCommerceSection onAddToCart={handleAddToCart} />
+            </Suspense>
+          </>
+        );
+    }
   };
 
   return (
